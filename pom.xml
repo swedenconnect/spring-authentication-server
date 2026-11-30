@@ -67,7 +67,7 @@
     <credentials-support.version>2.3.0</credentials-support.version>
     <lombok.version>1.18.48</lombok.version>
     <audit-support.version>1.0.2</audit-support.version>
-    <nimbus-jose-jwt.version>10.10</nimbus-jose-jwt.version>
+    <nimbus-jose-jwt.version>10.11</nimbus-jose-jwt.version>
     <oauth2-oidc-sdk.version>11.39</oauth2-oidc-sdk.version>
     <oidc-sweden-nimbus.version>1.1.0</oidc-sweden-nimbus.version>
     <openid-federation-services.version>1.0.1</openid-federation-services.version>
