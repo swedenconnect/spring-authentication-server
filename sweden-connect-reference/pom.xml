@@ -206,6 +206,12 @@
             <jvmFlags>
               <jvmFlag>-Djava.net.preferIPv4Stack=true</jvmFlag>
               <jvmFlag>-Dorg.apache.xml.security.ignoreLineBreaks=true</jvmFlag>
+              <!--
+                The root element of a federation metadata aggregate carries more than 40 namespace
+                declarations, and they all count as attributes. The JDK default is restored here so that
+                a lower limit in the runtime environment cannot stop the metadata from being parsed.
+                -->
+              <jvmFlag>-Djdk.xml.elementAttributeLimit=10000</jvmFlag>
             </jvmFlags>
             <ports>
               <port>8443</port>
