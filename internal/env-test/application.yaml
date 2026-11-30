@@ -1,0 +1,67 @@
+#
+# Configuration of the reference authentication server when it runs under compose.yaml of this directory.
+#
+# It supplies the settings that the default configuration leaves to the deployment: a base URL on localhost, the
+# test keys of the build, and the SAML metadata aggregate whose root element carries the namespace declarations
+# that the attribute limit applies to. The OpenID Provider is off, since only the SAML metadata is of interest
+# here.
+#
+
+spring:
+  ssl:
+    bundle:
+      jks:
+        tls:
+          key:
+            alias: tls
+            password: secret
+          keystore:
+            location: file:/opt/ref/keys/tls.p12
+            password: secret
+            type: PKCS12
+
+# The test keys of the build, in the key store that the tests of the reference service use.
+credential:
+  bundles:
+    keystore:
+      reference-keys:
+        location: file:/opt/ref/keys/authn-server-keys.p12
+        password: secret
+        type: PKCS12
+    jks:
+      saml-sign:
+        name: "SAML Signing Key"
+        store-reference: reference-keys
+        key:
+          alias: saml-sign
+          key-password: secret
+      saml-encrypt:
+        name: "SAML Encryption Key"
+        store-reference: reference-keys
+        key:
+          alias: saml-encrypt
+          key-password: secret
+
+authn-server:
+  base-url: https://localhost:8443
+  subject-identifier:
+    secret: env-test-secret
+
+  saml:
+    entity-id: https://localhost:8443/saml
+    credentials:
+      sign:
+        bundle: saml-sign
+      encrypt:
+        bundle: saml-encrypt
+      metadata-sign:
+        bundle: saml-sign
+
+    # The aggregate of the QA federation. Its signature is not verified, since the test is about reading it.
+    metadata-providers:
+      - location: https://qa.md.swedenconnect.se/role/sp.xml
+        backup-location: /tmp/sp-metadata-backup.xml
+
+  # The OpenID Provider needs an issuer, signing keys and clients of its own, none of which this test uses.
+  oidc:
+    enabled: false
