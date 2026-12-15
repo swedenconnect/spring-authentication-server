@@ -67,8 +67,8 @@
     <credentials-support.version>2.3.0</credentials-support.version>
     <lombok.version>1.18.48</lombok.version>
     <audit-support.version>1.0.2</audit-support.version>
-    <nimbus-jose-jwt.version>10.11</nimbus-jose-jwt.version>
-    <oauth2-oidc-sdk.version>11.39</oauth2-oidc-sdk.version>
+    <nimbus-jose-jwt.version>10.11.1</nimbus-jose-jwt.version>
+    <oauth2-oidc-sdk.version>11.39.1</oauth2-oidc-sdk.version>
     <oidc-sweden-nimbus.version>1.1.0</oidc-sweden-nimbus.version>
     <openid-federation-services.version>1.0.1</openid-federation-services.version>
   </properties>
@@ -222,7 +222,7 @@
       <dependency>
         <groupId>se.swedenconnect.opensaml</groupId>
         <artifactId>opensaml-security-ext</artifactId>
-        <version>4.2.3</version>
+        <version>4.2.4</version>
       </dependency>
 
       <dependency>
@@ -345,7 +345,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.6.1</version>
+          <version>3.7.0</version>
         </plugin>
 
         <plugin>
