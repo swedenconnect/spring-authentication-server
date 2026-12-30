@@ -61,7 +61,7 @@ class MetadataProviderFactoryTest extends OpenSamlTestBase {
 
   private static final String METADATA_CONTENT_TYPE = "application/samlmetadata+xml";
 
-  /** The provider of the test, destroyed when the test is done. */
+  /** The provider of the test, closed when the test is done. */
   private MetadataProvider provider;
 
   /** The HTTP server of the test, stopped when the test is done. */
@@ -70,7 +70,7 @@ class MetadataProviderFactoryTest extends OpenSamlTestBase {
   @AfterEach
   void cleanUp() {
     if (this.provider != null) {
-      this.provider.destroy();
+      this.provider.close();
       this.provider = null;
     }
     if (this.server != null) {
