@@ -424,12 +424,12 @@ public class Saml2IdpMetadataEndpointConfigurer {
       builder.entityID(saml.getEntityId());
       builder.cacheDuration(this.cacheDuration);
 
-      final Extensions extensions = Optional.ofNullable(builder.object().getExtensions())
-          .orElseGet(() -> {
-            final Extensions e = (Extensions) XMLObjectSupport.buildXMLObject(Extensions.DEFAULT_ELEMENT_NAME);
-            builder.extensions(e);
-            return e;
-          });
+      // The builder stores a copy of the extensions it is given, so the extensions to change are read back from the
+      // descriptor.
+      if (builder.object().getExtensions() == null) {
+        builder.extensions((Extensions) XMLObjectSupport.buildXMLObject(Extensions.DEFAULT_ELEMENT_NAME));
+      }
+      final Extensions extensions = Objects.requireNonNull(builder.object().getExtensions());
 
       // EntityAttributes
       //

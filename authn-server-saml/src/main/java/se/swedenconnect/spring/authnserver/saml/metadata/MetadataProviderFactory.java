@@ -76,7 +76,7 @@ public class MetadataProviderFactory {
   /**
    * Creates an initialized {@link MetadataProvider} for the supplied sources.
    * <p>
-   * The caller owns the provider and is responsible for destroying it.
+   * The caller owns the provider and is responsible for closing it.
    * </p>
    *
    * @param sources the metadata sources
